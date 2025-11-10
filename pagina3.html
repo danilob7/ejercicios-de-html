@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página 3 - Tabla Interactiva</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to top, #e2cc93, #ebb2b2);
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #8f1717;
+    }
+
+    /* 🔲 Estilo para la tabla */
+    table {
+      width: 80%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border: 1px solid #ddd;
+      font-size: 17px;
+    }
+
+    th {
+      background-color: #ff5722;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    th:hover {
+      transform: scale(1.1);
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* 🔘 Botones de navegación */
+    .buttons {
+      margin-top: 50px;
+    }
+
+    .button {
+      font-size: 18px;
+      padding: 12px 25px;
+      margin: 10px;
+      background-color: #26a69a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .button:hover {
+      background-color: #00796b;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bienvenido a la Tabla Interactiva 📊</h1>
+
+  <!-- Tabla con encabezados animados -->
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Manzanas</td>
+        <td>10</td>
+        <td>15.500</td>
+      </tr>
+      <tr>
+        <td>Plátanos</td>
+        <td>8</td>
+        <td>12.000</td>
+      </tr>
+      <tr>
+        <td>Peras</td>
+        <td>5</td>
+        <td>10.000</td>
+      </tr>
+      <tr>
+        <td>Uvas</td>
+        <td>12</td>
+        <td>20.500</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="buttons">
+    <button class="button" onclick="location.href='pagina1.html'">Ir a Página 1</button>
+    <button class="button" onclick="location.href='pagina2.html'">Ir a Página 2</button>
+    <button class="button" onclick="calculate()">Calcular Total</button>
+  </div>
+
+  <script>
+    // Función para mostrar el mensaje de script y pedir valores
+    function calculate() {
+      // Preguntar al usuario por los valores para el cálculo
+      let cantidad = prompt("Por favor, ingresa la cantidad de productos:");
+      let precio = prompt("Por favor, ingresa el precio por unidad del producto:");
+
+      // Verificar que los valores sean válidos
+      if (cantidad && precio && !isNaN(cantidad) && !isNaN(precio)) {
+        cantidad = parseFloat(cantidad);
+        precio = parseFloat(precio);
+        
+        // Realizar el cálculo del total
+        let total = cantidad * precio;
+
+        // Mostrar el mensaje con el resultado
+        alert(`El total por ${cantidad} productos es: $${total.toFixed(2)}`);
+      } else {
+        // Mensaje si los valores no son válidos
+        alert("Por favor, ingresa números válidos.");
+      }
+    }
+  </script>
+
+</body>
+</html>

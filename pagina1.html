@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #6495c0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin-top: 100px;
+        }
+        .buttons {
+            margin-top: 50px;
+        }
+        .button {
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            background-color: #4CAF50;
+            color: rgb(255, 255, 255);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .button:hover {
+            transform: scale(1.1);
+        }
+        .greeting {
+            font-size: 26px;
+            color: #ffffff;
+        }
+        #user-name {
+            font-weight: bold;
+            color: #006400;
+        }
+        .intro {
+            font-size: 20px;
+            color: #ffffff;
+            margin-top: 21px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="greeting">¡Bienvenido a nuestra página!</h1>
+        
+        <div class="intro">
+            <p>Aquí te daré un resumen de lo que puedes encontrar:</p>
+            <ul>
+                <li>Página 1: Página principal con bienvenida e interacciones.</li>
+                <li>Página 2: Información adicional sobre el proyecto.</li>
+                <li>Página 3: Contacto y soporte.</li>
+            </ul>
+        </div>
+
+        <div class="buttons">
+            <button class="button" onclick="location.href='pagina2.html'">Ir a Página 2</button>
+            <button class="button" onclick="location.href='pagina3.html'">Ir a Página 3</button>
+            <button class="button" onclick="displayNamePrompt()">Iniciar Interacción</button>
+        </div>
+    </div>
+
+    <script>
+        // Función que muestra un prompt para ingresar el nombre del usuario
+        function displayNamePrompt() {
+            let userName = prompt("Por favor, ingresa tu nombre:");
+            
+            // Si el usuario ingresa un nombre, muestra un mensaje personalizado
+            if (userName) {
+                document.querySelector(".greeting").innerHTML = `¡Bienvenido, <span id="user-name">${userName}</span>!`;
+            } else {
+                // Si no ingresa nombre, muestra un mensaje predeterminado
+                document.querySelector(".greeting").innerHTML = `¡Bienvenido!`;
+            }
+        }
+    </script>
+</body>
+</html>
